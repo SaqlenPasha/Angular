@@ -1,0 +1,36 @@
+<app-header> </app-header>
+
+<main>
+
+<!-- Old Standard -->
+<!-- <ul id="users">
+<li *ngFor="let user of dummyUsers">
+  <app-user [user]="user" (selectedUser)="onSelectUser($event)"></app-user>
+</li>
+</ul>
+
+<ng-container *ngIf="selectedUser; else noUser">
+  <app-tasks [namestring]="selectedUser.name"></app-tasks>
+</ng-container>
+<ng-template #noUser>
+  <div>Please select a user to see their tasks.</div>
+</ng-template> -->
+
+<!-- New Standard-->
+
+<ul id="users">
+
+  @for (user of dummyUsers; track user.id) {
+    <li>
+      <app-user [user]="user" [selected]="user.id === selectedUser?.id" (selectedUser)="onSelectUser($event)"></app-user>
+    </li>
+  }  
+</ul>
+
+@if (selectedUser) {
+  <app-tasks [user]="selectedUser"></app-tasks>
+} @else {
+  <div>Please select a user to see their tasks.</div>
+}
+
+</main>
